@@ -145,7 +145,7 @@ fun Round(icon: String, a: AppState, click: () -> Unit) =
     Box(Modifier.size(38.dp).card(a.t.s2, 19).clickable(onClick = click), Alignment.Center) { Ico(icon, a.t.tx) }
 
 @Composable
-fun Logo(size: Int) = Image(painterResource(R.drawable.logo), "Plus+", Modifier.size(size.dp))
+fun Logo(size: Int) = Image(painterResource(R.drawable.icon), "Plus+", Modifier.size(size.dp).clip(RoundedCornerShape((size / 4).dp)))
 
 @Composable
 fun Loading(a: AppState) {
