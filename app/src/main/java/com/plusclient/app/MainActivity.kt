@@ -300,7 +300,7 @@ fun Modules(a: AppState) {
             val on = a.on[m.name] == true
             val fg = if (on) t.ot else t.tx
             Box(Modifier.height(96.dp).card(if (on) t.on else t.s)
-                .clickable { if (on) a.on.remove(m.name) else a.on[m.name] = true }) {
+                .clickable { if (on) a.on.remove(m.name) else a.on.put(m.name, true) }) {
                 Column(Modifier.fillMaxSize().padding(11.dp), Arrangement.SpaceBetween) {
                     Box(Modifier.size(36.dp).card(if (on) a.accent else t.s2, 18), Alignment.Center) {
                         Ico(m.name, if (on) Color.White else t.tx, 22)
@@ -346,7 +346,7 @@ fun Detail(a: AppState, name: String) {
             Txt("Latar HUD", t.tx)
             Slider(a.back[name] ?: 55f, { a.back[name] = it }, valueRange = 0f..100f)
             Pill(if (a.fav[name] == true) "Hapus dari favorit" else "Tambah ke favorit", t.s2, t.tx, Modifier.fillMaxWidth()) {
-                if (a.fav[name] == true) a.fav.remove(name) else a.fav[name] = true
+                if (a.fav[name] == true) a.fav.remove(name) else a.fav.put(name, true)
             }
             Spacer(Modifier.weight(1f))
             Pill("Selesai", a.accent, Color.White, Modifier.fillMaxWidth()) { a.detail = null }
