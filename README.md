@@ -2,9 +2,10 @@
 
 Free, no ads, open source.
 
-- `app/src/main/cpp`: C++ core (modules and their data). No UI code.
+- `rust/`: Rust core (modules and their data) and the JNI bridge. Test: `cd rust && cargo test`
 - `app/src/main/java`: Kotlin UI only.
-- `tests/core_test.cpp`: `g++ -std=c++17 tests/core_test.cpp app/src/main/cpp/core.cpp && ./a.out`
+
+- `mod/`: Rust mod for LeviLauncher (FPS, Zoom, Fullbright in Minecraft 1.26.71).
 
 Working now: floating panel, HUD layout, Clock, Battery, Crosshair.
 Everything else is UI only until it is hooked into Minecraft.

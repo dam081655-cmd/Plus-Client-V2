@@ -1,6 +1,6 @@
 package com.plus.client
 
-/** Bridge to the C++ core. Kotlin only draws; module data lives in C++. */
+/** Bridge to the Rust core. Kotlin only draws; module data lives in Rust. */
 object Core {
     const val ENABLED = 0
     const val FAVORITE = 1

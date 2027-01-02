@@ -37,6 +37,7 @@ class OverlayService : Service() {
     private var panelParams: Params? = null
     private var bubble: View? = null
     private var crosshair: View? = null
+    private var zoomButton: View? = null
     private val hud = HashMap<Int, Pair<TextView, Params>>()
     private var bubbleX = -1
     private var bubbleY = -1
@@ -75,7 +76,9 @@ class OverlayService : Service() {
         Core.load(prefs.core)
         syncHud()
         syncCrosshair()
+        syncZoomButton()
         showBubble()
+        Bridge.start()
         handler.post(ticker)
     }
 
@@ -244,6 +247,8 @@ class OverlayService : Service() {
         persist()
         syncHud()
         syncCrosshair()
+        syncZoomButton()
+        Bridge.push()
         say("${Core.name(i)} ${if (on) "on" else "off"}")
     }
 
@@ -252,6 +257,8 @@ class OverlayService : Service() {
         persist()
         syncHud()
         syncCrosshair()
+        syncZoomButton()
+        Bridge.push()
         say("All mods turned off")
     }
 
@@ -315,7 +322,8 @@ class OverlayService : Service() {
         val battery = getSystemService(BatteryManager::class.java)
             .getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
         hud.forEach { (i, entry) ->
-            val text = Core.hudText(i, now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), battery)
+            val text = if (i == Bridge.FPS && Bridge.connected) "FPS ${Bridge.fps}"
+            else Core.hudText(i, now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), battery)
             if (entry.first.text.toString() != text) entry.first.text = text
         }
     }
@@ -336,6 +344,39 @@ class OverlayService : Service() {
         crosshair = view
     }
 
+    /** Hold to zoom. Shown while the Zoom module is on. */
+    private fun syncZoomButton() {
+        if (Core.get(Bridge.ZOOM, Core.ENABLED) == 0) {
+            zoomButton?.let { wm.removeView(it) }
+            zoomButton = null
+            Bridge.zoom(false)
+            return
+        }
+        if (zoomButton != null) return
+        val p = params(dp(52), dp(52))
+        p.gravity = Gravity.END or Gravity.CENTER_VERTICAL
+        p.x = dp(24)
+        p.y = dp(48)
+        val view = Ui.icon(this, R.drawable.ic_m10, Color.WHITE, 14)
+        view.contentDescription = "Hold to zoom"
+        view.background = Ui.box(this, Ui.alpha(Color.BLACK, 45), 26, Ui.alpha(Color.WHITE, 30))
+        view.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.alpha = 0.6f
+                    Bridge.zoom(true)
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.alpha = 1f
+                    Bridge.zoom(false)
+                }
+            }
+            true
+        }
+        wm.addView(view, p)
+        zoomButton = view
+    }
+
     // ---- lifecycle ----
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -351,10 +392,12 @@ class OverlayService : Service() {
 
     override fun onDestroy() {
         handler.removeCallbacks(ticker)
+        Bridge.stop()
         if (::wm.isInitialized) {
             if (panelOpen) panel?.let { wm.removeView(it.view) }
             bubble?.let { wm.removeView(it) }
             crosshair?.let { wm.removeView(it) }
+            zoomButton?.let { wm.removeView(it) }
             hud.values.forEach { wm.removeView(it.first) }
             hud.clear()
         }

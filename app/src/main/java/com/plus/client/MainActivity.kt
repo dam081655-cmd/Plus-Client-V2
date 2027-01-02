@@ -474,7 +474,9 @@ class MainActivity : Activity() {
     }
 
     private fun play() {
-        val game = packageManager.getLaunchIntentForPackage("com.mojang.minecraftpe")
+        // LeviLauncher first: the PlusClient mod only loads when the game starts from there.
+        val game = packageManager.getLaunchIntentForPackage("org.levimc.launcher")
+            ?: packageManager.getLaunchIntentForPackage("com.mojang.minecraftpe")
         if (game == null) {
             toast("Minecraft is not installed")
             return

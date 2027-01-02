@@ -2,7 +2,12 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-    <queries><package android:name="com.mojang.minecraftpe" /></queries>
+    <!-- Only used to talk to the PlusClient mod on this phone (127.0.0.1). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <queries>
+        <package android:name="com.mojang.minecraftpe" />
+        <package android:name="org.levimc.launcher" />
+    </queries>
     <application
         android:label="Plus+ Client"
         android:icon="@mipmap/ic_launcher"

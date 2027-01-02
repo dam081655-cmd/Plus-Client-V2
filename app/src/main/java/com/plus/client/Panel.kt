@@ -451,8 +451,10 @@ class Panel(private val host: OverlayService) {
 
     private fun details(box: LinearLayout) {
         val i = detail
-        if (!Core.isWorking(i)) {
-            box.addView(Ui.text(c, "Not connected to Minecraft yet. Settings are saved.", 12f, theme.sub),
+        val status = Bridge.status(i)
+            ?: if (Core.isWorking(i)) null else "Not connected to Minecraft yet. Settings are saved."
+        if (status != null) {
+            box.addView(Ui.text(c, status, 12f, theme.sub),
                 lp(-1, -2).apply { bottomMargin = dp(8) })
         }
         addRow(box, switchRow("Enabled", Core.get(i, Core.ENABLED) == 1) {

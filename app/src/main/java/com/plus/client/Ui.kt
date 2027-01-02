@@ -26,11 +26,11 @@ val THEMES = listOf(
     Theme("Light", "#F2F2F7", "#15121C", "#55525F", "#7A2BD9")
 )
 
-// Index matches the COLOR field in the C++ core.
+// Index matches the COLOR field in the Rust core.
 val HUD_COLORS = listOf("White" to "#FFFFFF", "Purple" to "#C79BFF", "Blue" to "#7CC4FF",
     "Green" to "#7EE29A", "Yellow" to "#FFE27A").map { it.first to Color.parseColor(it.second) }
 
-// Order matches the module list in core.cpp.
+// Order matches the module list in rust/src/lib.rs.
 val MODULE_ICONS = intArrayOf(
     R.drawable.ic_m0, R.drawable.ic_m1, R.drawable.ic_m2, R.drawable.ic_m3, R.drawable.ic_m4,
     R.drawable.ic_m5, R.drawable.ic_m6, R.drawable.ic_m7, R.drawable.ic_m8, R.drawable.ic_m9,

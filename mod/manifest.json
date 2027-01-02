@@ -1,0 +1,10 @@
+{
+  "type": "preload-native",
+  "name": "PlusClient",
+  "author": "Damz",
+  "description": "Plus+ Client: FPS, Zoom and Fullbright, controlled from the Plus+ panel app.",
+  "version": "2.0.0",
+  "entry": "libplusmod.so",
+  "icon": "icon.png",
+  "minecraft_versions": ["1.26.71*"]
+}

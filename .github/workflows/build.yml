@@ -9,6 +9,26 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
+      - name: Build Rust core
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi
+          cd rust
+          cargo test --release
+          BIN="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$BIN/aarch64-linux-android26-clang"
+          export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$BIN/armv7a-linux-androideabi26-clang"
+          for pair in aarch64-linux-android:arm64-v8a armv7-linux-androideabi:armeabi-v7a; do
+            cargo build --release --target "${pair%:*}"
+            mkdir -p "../app/src/main/jniLibs/${pair#*:}"
+            cp "target/${pair%:*}/release/libplus.so" "../app/src/main/jniLibs/${pair#*:}/"
+          done
+          # Game mod for LeviLauncher (arm64 only)
+          cd ../mod
+          cargo build --release --target aarch64-linux-android
+          mkdir -p pack
+          cp manifest.json target/aarch64-linux-android/release/libplusmod.so pack/
+          cp ../app/src/main/res/drawable-nodpi/ic_logo.png pack/icon.png
+          cd pack && zip -q ../../PlusClient.levipack *
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -24,3 +44,7 @@ jobs:
         with:
           name: PlusClient-apk
           path: app/build/outputs/apk/release/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PlusClient-mod
+          path: PlusClient.levipack

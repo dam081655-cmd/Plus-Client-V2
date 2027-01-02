@@ -1,2 +1,7 @@
 *.jks
 *.keystore
+rust/target/
+app/src/main/jniLibs/
+mod/target/
+mod/pack/
+*.levipack
