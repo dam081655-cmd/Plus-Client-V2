@@ -53,7 +53,10 @@ class OverlayService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int) = START_NOT_STICKY
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.getBooleanExtra("open", false) == true && ::prefs.isInitialized) openPanel()
+        return START_NOT_STICKY
+    }
 
     override fun onCreate() {
         super.onCreate()

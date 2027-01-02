@@ -24,6 +24,12 @@ class Prefs(context: Context) {
     var notifications: Boolean
         get() = p.getBoolean("notifications", true)
         set(v) = p.edit().putBoolean("notifications", v).apply()
+    var name: String // greeted on the launcher
+        get() = p.getString("name", "Damz") ?: "Damz"
+        set(v) = p.edit().putString("name", v).apply()
+    var floating: Boolean
+        get() = p.getBoolean("floating", true)
+        set(v) = p.edit().putBoolean("floating", v).apply()
     var core: String
         get() = p.getString("core", "") ?: ""
         set(v) = p.edit().putString("core", v).apply()
